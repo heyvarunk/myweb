@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Safety Standards Overview</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for Inter font and general body */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0; /* Light gray text for readability on dark backgrounds */
+            line-height: 1.6;
+            background-color: #0d0f1a;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            transition: background-image 1s ease-in-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Pseudo-element for the dark overlay on the entire body */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent black overlay */
+            z-index: -1;
+        }
+
+        /* Adjust content container to be slightly transparent for a layered effect */
+        .content-container {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Styles for text and other elements to ensure readability on the dynamic background */
+        h1, h2, h3, h4, p, strong, li {
+            color: #e2e8f0; /* Light text for visibility */
+        }
+        
+        /* Updated navigation styles for a tab-like appearance */
+        .navbar a {
+            color: #e2e8f0; /* Light text on tabs */
+            background-color: rgba(99, 102, 241, 0.1); /* Semi-transparent background */
+            border-bottom: 2px solid transparent; /* No border on default state */
+        }
+        .navbar a:hover {
+            background-color: rgba(99, 102, 241, 0.2);
+            color: #f8fafc;
+        }
+        .navbar a.active {
+            background-color: #6366f1; /* Solid background on active tab */
+            color: #f8fafc;
+            font-weight: 600;
+        }
+
+        /* Loading indicator styling */
+        .loading-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50px;
+        }
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left-color: var(--spinner-color, #8B5CF6);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Table specific styles */
+        .comparison-table th, .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #4a5568;
+        }
+        .comparison-table th {
+            background-color: rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            color: #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .comparison-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        @media (max-width: 768px) {
+            .comparison-table thead {
+                display: none;
+            }
+            .comparison-table, .comparison-table tbody, .comparison-table tr, .comparison-table td {
+                display: block;
+                width: 100%;
+            }
+            .comparison-table tr {
+                margin-bottom: 1rem;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 0.5rem;
+                overflow: hidden;
+            }
+            .comparison-table td {
+                text-align: right;
+                padding-left: 50%;
+                position: relative;
+            }
+            .comparison-table td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 45%;
+                padding-left: 1rem;
+                font-weight: 600;
+                text-align: left;
+                white-space: nowrap;
+                color: #e2e8f0;
+            }
+        }
+        .navbar {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem; /* Reduced gap to make tabs appear closer */
+        }
+        .navbar-item {
+            font-weight: 500;
+            padding: 0.75rem 1.5rem; /* Increased padding for a button-like feel */
+            border-radius: 9999px; /* Full rounded corners for pill shape */
+            transition: all 0.2s ease-in-out;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(99, 102, 241, 0.3);
+            }
+        }
+    </style>
+</head>
+<body id="dynamic-background">
+    
+    <div class="max-w-7xl mx-auto p-4 sm:p-6 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl sm:text-5xl font-extrabold mb-2">Interactive Safety Standards Explorer</h1>
+            <p class="text-xl sm:text-2xl mb-4 text-indigo-200">
+                A dynamic guide to safety standards in Medical, Aerospace, Automotive, and Industrial sectors.
+            </p>
+            <nav class="navbar">
+                <a href="#overview" class="navbar-item active">Overview</a>
+                <a href="#medical-standards" class="navbar-item">Medical</a>
+                <a href="#aerospace-standards" class="navbar-item">Aerospace</a>
+                <a href="#automotive-standards" class="navbar-item">Automotive</a>
+                <a href="#industrial-standards" class="navbar-item">Industrial</a>
+                <a href="#comparison-insights" class="navbar-item">Comparison</a>
+            </nav>
+            <div class="mt-8">
+                <button id="compareAllStandardsBtn" class="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-full shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 transition-colors duration-200 pulse-animation">
+                    ✨ Generate Comprehensive AI Comparison
+                </button>
+            </div>
+        </header>
+
+        <main>
+            
+            <section id="overview" class="mb-10 p-6 rounded-lg shadow-md content-container">
+                <h2 class="text-3xl font-bold mb-4">Varun Dynamics and Safety Standards</h2>
+                <p>
+                    At Varun Dynamics, our commitment to safety is foundational to our operations across various domains. We rigorously adhere to the industry-specific safety standards and regulations outlined on this page. Our processes integrate the principles of risk management, quality assurance, and continuous improvement to ensure that all our products and services meet or exceed the highest safety benchmarks. Whether operating in aerospace, developing medical devices, innovating in automotive technologies, or providing industrial machinery solutions, Varun Dynamics prioritizes the well-being of users and the public by strictly following relevant international and national safety guidelines.
+                </p>
+            </section>
+
+            
+            <section id="ai-comparison-section" class="mb-12 p-6 rounded-lg shadow-md hidden content-container">
+                <h2 class="text-3xl font-bold text-indigo-400 mb-4">AI-Generated Comprehensive Comparison</h2>
+                <div id="ai-comparison-content">
+                    <div class="loading-indicator hidden"><div class="loading-spinner" style="--spinner-color: #6366f1;"></div></div>
+                    <div class="ai-summary"></div>
+                </div>
+            </section>
+
+            
+            <section id="comparison-insights" class="mb-12 p-6 rounded-lg shadow-md hidden content-container">
+                <h2 class="text-3xl font-bold mb-6">Industry Safety Standards Comparison (Static)</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Feature / Industry</th>
+                                <th>Medical Devices</th>
+                                <th>Aerospace</th>
+                                <th>Automotive</th>
+                                <th>Industrial Machines</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Feature / Industry"><strong>Primary Focus</strong></td>
+                                <td data-label="Medical Devices">Patient health &amp; safety, device efficacy, preventing harm from device malfunction or misuse.</td>
+                                <td data-label="Aerospace">Safe flight operations, preventing catastrophic failures, ensuring airworthiness and reliability of aircraft systems.</td>
+                                <td data-label="Automotive">Occupant and pedestrian safety, crashworthiness, preventing accidents, functional safety of E/E systems, cybersecurity.</td>
+                                <td data-label="Industrial Machines">Worker safety, preventing workplace accidents, machine guarding, functional safety of control systems.</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Feature / Industry"><strong>Key Regulatory Bodies</strong></td>
+                                <td data-label="Medical Devices">FDA (US), EMA (EU), IMDRF (International)</td>
+                                <td data-label="Aerospace">FAA (US), EASA (EU), ICAO (International)</td>
+                                <td data-label="Automotive">NHTSA (US), UNECE (EU/International), ISO, SAE</td>
+                                <td data-label="Industrial Machines">OSHA (US), EU Machinery Directive (EU), ISO, IEC</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Feature / Industry"><strong>Core Standards/Regulations</strong></td>
+                                <td data-label="Medical Devices">ISO 13485 (QMS), ISO 14971 (Risk Mgmt), IEC 60601 (Electrical Safety), 21 CFR Part 820 (QSR), EU MDR</td>
+                                <td data-label="Aerospace">AS9100 (QMS), ARP4761/4754A (Safety Assessment/Development), DO-178C (Software), DO-254 (Hardware), 14 CFR</td>
+                                <td data-label="Automotive">ISO 26262 (Functional Safety), IATF 16949 (QMS), SAE J3061 (Cybersecurity), UNECE R155/R156</td>
+                                <td data-label="Industrial Machines">ISO 12100 (Risk Assessment), ISO 13849 (Control Systems PL), IEC 62061 (Control Systems SIL), ISO 10218 (Robots), OSHA Regs, EU Machinery Directive</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Feature / Industry"><strong>Risk Management Approach</strong></td>
+                                <td data-label="Medical Devices">Comprehensive risk management process (ISO 14971) throughout the device lifecycle, from design to post-market surveillance.</td>
+                                <td data-label="Aerospace">Rigorous safety assessment process (ARP4761) with quantitative and qualitative methods, system safety analysis, failure modes and effects analysis (FMEA).</td>
+                                <td data-label="Automotive">Functional safety (ISO 26262) using ASILs (Automotive Safety Integrity Levels) to manage risks from E/E system failures. Hazard analysis and risk assessment.</td>
+                                <td data-label="Industrial Machines">Iterative risk assessment and risk reduction (ISO 12100) at the design stage, focusing on inherent safe design, safeguarding, and complementary protective measures.</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Feature / Industry"><strong>Software/Hardware Assurance</strong></td>
+                                <td data-label="Medical Devices">Quality System Regulation (QSR) and specific guidance documents for software validation and hardware design control.</td>
+                                <td data-label="Aerospace">Highly stringent development assurance levels (DALs) for software (DO-178C) and hardware (DO-254), requiring extensive verification and validation.</td>
+                                <td data-label="Automotive">Functional safety (ISO 26262) dictates development processes for safety-related E/E systems based on ASILs. Cybersecurity standards (SAE J3061, UNECE R155).</td>
+                                <td data-label="Industrial Machines">Functional safety standards (ISO 13849, IEC 62061) define Performance Levels (PLs) and Safety Integrity Levels (SILs) for control systems, including software.</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Feature / Industry"><strong>Key Concepts/Metrics</strong></td>
+                                <td data-label="Medical Devices">Quality Management System (QMS), Risk Management File, Essential Performance, Basic Safety</td>
+                                <td data-label="Aerospace">Development Assurance Levels (DALs), System Safety Assessment, Airworthiness, Redundancy</td>
+                                <td data-label="Automotive">Automotive Safety Integrity Levels (ASILs), Functional Safety, Cybersecurity, ADAS, Autonomous Driving</td>
+                                <td data-label="Industrial Machines">Performance Levels (PLs), Safety Integrity Levels (SILs), Machine Guarding, Emergency Stop, Risk Reduction Principles</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Feature / Industry"><strong>Emphasis on Lifecycle</strong></td>
+                                <td data-label="Medical Devices">Strong emphasis on entire product lifecycle, including post-market surveillance, vigilance, and continuous improvement.</td>
+                                <td data-label="Aerospace">Cradle-to-grave approach, including design, manufacturing, maintenance, and operational procedures, with continuous monitoring.</td>
+                                <td data-label="Automotive">Covers concept, development, production, operation, service, and decommissioning of E/E systems.</td>
+                                <td data-label="Industrial Machines">Design, manufacturing, installation, operation, and decommissioning are all considered for safety.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            
+            <section id="medical-standards" class="mb-10 p-6 rounded-lg shadow-md hidden content-container">
+                <h2 class="text-3xl font-bold mb-4">Medical Devices</h2>
+                <p class="mb-4">
+                    Medical device safety is highly regulated to protect patient health and well-being.
+                </p>
+                <div class="mb-6">
+                    <h3 class="text-2xl font-semibold mb-3">Regulatory Bodies:</h3>
+                    <ul class="list-disc list-inside">
+                        <li><strong>United States:</strong> Food and Drug Administration (FDA) – regulates medical devices through pre-market approval (PMA), 510(k) clearance, and quality system regulations (QSR).</li>
+                        <li><strong>European Union:</strong> European Medicines Agency (EMA) and national competent authorities enforce the Medical Device Regulation (EU MDR 2017/745).</li>
+                        <li><strong>International:</strong> International Medical Device Regulators Forum (IMDRF).</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-3">Key Standards &amp; Regulations:</h3>
+                    <ul class="list-disc list-inside flex flex-col gap-y-2">
+                        <li id="md-iso13485">
+                            <span class="flex-grow"><strong>ISO 13485:2016</strong> (Medical devices – Quality management systems – Requirements for regulatory purposes): Specifies requirements for a quality management system.</span>
+                            <button class="ml-2 px-3 py-1 bg-indigo-600 text-white rounded-full text-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 transition-colors duration-200" data-standard="ISO 13485:2016" data-target="md-iso13485-details">✨ Learn More</button>
+                            <div id="md-iso13485-details" class="hidden w-full mt-2 p-3 rounded-md text-sm bg-gray-700">
+                                <div class="loading-indicator hidden"><div class="loading-spinner"></div></div>
+                                <div class="standard-summary"></div>
+                            </div>
+                        </li>
+                        <li id="md-iso14971">
+                            <span class="flex-grow"><strong>ISO 14971:2019</strong> (Medical devices – Application of risk management to medical devices): Provides a process for risk identification, estimation, evaluation, and control.</span>
+                            <button class="ml-2 px-3 py-1 bg-indigo-600 text-white rounded-full text-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 transition-colors duration-200" data-standard="ISO 14971:2019" data-target="md-iso14971-details">✨ Learn More</button>
+                            <div id="md-iso14971-details" class="hidden w-full mt-2 p-3 rounded-md text-sm bg-gray-700">
+                                <div class="loading-indicator hidden"><div class="loading-spinner"></div></div>
+                                <div class="standard-summary"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6">
+                    <button class="generate-checklist-btn px-4 py-2 bg-indigo-700 text-white font-semibold rounded-full shadow-md hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-opacity-50 transition-colors duration-200" data-industry="Medical Devices" data-checklist-target="md-checklist-output">✨ Generate Safety Checklist</button>
+                    <div id="md-checklist-output" class="hidden w-full mt-3 p-3 rounded-md text-sm bg-gray-700">
+                        <div class="loading-indicator hidden"><div class="loading-spinner"></div></div>
+                        <div class="checklist-content"></div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section id="aerospace-standards" class="mb-10 p-6 rounded-lg shadow-md hidden content-container">
+                <h2 class="text-3xl font-bold mb-4">Aerospace</h2>
+                <p class="mb-4">
+                    Aerospace safety is critical due to the high-risk nature of air travel and space operations.
+                </p>
+                <div class="mb-6">
+                    <h3 class="text-2xl font-semibold mb-3">Regulatory Bodies:</h3>
+                    <ul class="list-disc list-inside">
+                        <li><strong>United States:</strong> Federal Aviation Administration (FAA) – certifies aircraft, components, and personnel.</li>
+                        <li><strong>European Union:</strong> European Union Aviation Safety Agency (EASA) – responsible for civil aviation safety.</li>
+                        <li><strong>International:</strong> International Civil Aviation Organization (ICAO) – sets international standards.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-3">Key Standards &amp; Regulations:</h3>
+                    <ul class="list-disc list-inside flex flex-col gap-y-2">
+                        <li id="aero-as9100">
+                            <span class="flex-grow"><strong>AS9100</strong> (Quality Management Systems – Requirements for Aviation, Space, and Defense Organizations): Standardized quality management system for aerospace.</span>
+                            <button class="ml-2 px-3 py-1 bg-indigo-600 text-white rounded-full text-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 transition-colors duration-200" data-standard="AS9100" data-target="aero-as9100-details">✨ Learn More</button>
+                            <div id="aero-as9100-details" class="hidden w-full mt-2 p-3 rounded-md text-sm bg-gray-700">
+                                <div class="loading-indicator hidden"><div class="loading-spinner"></div></div>
+                                <div class="standard-summary"></div>
+                            </div>
+                        </li>
+                        <li id="aero-arp4761">
+                            <span class="flex-grow"><strong>ARP4761</strong> (Guidelines and Methods for Conducting the Safety Assessment Process on Civil Airborne Systems and Equipment): Guidance for safety assessment.</span>
+                            <button class="ml-2 px-3 py-1 bg-indigo-600 text-white rounded-full text-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 transition-colors duration-200" data-standard="ARP4761" data-target="aero-arp4761-details">✨ Learn More</button>
+                            <div id="aero-arp4761-details" class="hidden w-full mt-2 p-3 rounded-md text-sm bg-gray-700">
+                                <div class="loading-indicator hidden"><div class="loading-spinner"></div></div>
+                                <div class="standard-summary"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6">
+                    <button class="generate-checklist-btn px-4 py-2 bg-indigo-700 text-white font-semibold rounded-full shadow-md hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-opacity-50 transition-colors duration-200" data-industry="Aerospace" data-checklist-target="aero-checklist-output">✨ Generate Safety Checklist</button>
+                    <div id="aero-checklist-output" class="hidden w-full mt-3 p-3 rounded-md text-sm bg-gray-700">
+                        <div class="loading-indicator hidden"><div class="loading-spinner"></div></div>
+                        <div class="checklist-content"></div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section id="automotive-standards" class="mb-10 p-6 rounded-lg shadow-md hidden content-container">
+                <h2 class="text-3xl font-bold mb-4">Automotive</h2>
+                <p class="mb-4">
+                    Automotive safety standards focus on protecting occupants and pedestrians, especially with the rise of advanced driver-assistance systems (ADAS) and autonomous driving.
+                </p>
+                <div class="mb-6">
+                    <h3 class="text-2xl font-semibold mb-3">Regulatory Bodies:</h3>
+                    <ul class="list-disc list-inside">
+                        <li><strong>United States:</strong> National Highway Traffic Safety Administration (NHTSA) – sets Federal Motor Vehicle Safety Standards (FMVSS).</li>
+                        <li><strong>European Union:</strong> UNECE Regulations – internationally harmonized technical regulations for vehicles.</li>
+                        <li><strong>International:</strong> International Organization for Standardization (ISO), Society of Automotive Engineers (SAE).</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-3">Key Standards &amp; Regulations:</h3>
+                    <ul class="list-disc list-inside flex flex-col gap-y-2">
+                        <li id="auto-iso26262">
+                            <span class="flex-grow"><strong>ISO 26262</strong> (Road vehicles – Functional safety): Framework for functional safety in automotive E/E systems.</span>
+                            <button class="ml-2 px-3 py-1 bg-indigo-600 text-white rounded-full text-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 transition-colors duration-200" data-standard="ISO 26262" data-target="auto-iso26262-details">✨ Learn More</button>
+                            <div id="auto-iso26262-details" class="hidden w-full mt-2 p-3 rounded-md text-sm bg-gray-700">
+                                <div class="loading-indicator hidden"><div class="loading-spinner"></div></div>
+                                <div class="standard-summary"></div>
+                            </div>
+                        </li>
+                        <li id="auto-iatf16949">
+                            <span class="flex-grow"><strong>IATF 16949:2016</strong> (Quality management system for automotive production): Quality management system for automotive.</span>
+                            <button class="ml-2 px-3 py-1 bg-indigo-600 text-white rounded-full text-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 transition-colors duration-200" data-standard="IATF 16949:2016" data-target="auto-iatf16949-details">✨ Learn More</button>
+                            <div id="auto-iatf16949-details" class="hidden w-full mt-2 p-3 rounded-md text-sm bg-gray-700">
+                                <div class="loading-indicator hidden"><div class="loading-spinner"></div></div>
+                                <div class="standard-summary"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6">
+                    <button class="generate-checklist-btn px-4 py-2 bg-indigo-700 text-white font-semibold rounded-full shadow-md hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-opacity-50 transition-colors duration-200" data-industry="Automotive" data-checklist-target="auto-checklist-output">✨ Generate Safety Checklist</button>
+                    <div id="auto-checklist-output" class="hidden w-full mt-3 p-3 rounded-md text-sm bg-gray-700">
+                        <div class="loading-indicator hidden"><div class="loading-spinner"></div></div>
+                        <div class="checklist-content"></div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section id="industrial-standards" class="p-6 rounded-lg shadow-md hidden content-container">
+                <h2 class="text-3xl font-bold mb-4">Industrial Machines</h2>
+                <p class="mb-4">
+                    Safety in industrial machinery is crucial to prevent workplace accidents and injuries.
+                </p>
+                <div class="mb-6">
+                    <h3 class="text-2xl font-semibold mb-3">Regulatory Bodies:</h3>
+                    <ul class="list-disc list-inside">
+                        <li><strong>United States:</strong> Occupational Safety and Health Administration (OSHA) – sets and enforces standards.</li>
+                        <li><strong>European Union:</strong> EU Machinery Directive 2006/42/EC – sets essential health and safety requirements.</li>
+                        <li><strong>International:</strong> International Organization for Standardization (ISO), International Electrotechnical Commission (IEC).</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-3">Key Standards &amp; Regulations:</h3>
+                    <ul class="list-disc list-inside flex flex-col gap-y-2">
+                        <li id="ind-iso12100">
+                            <span class="flex-grow"><strong>ISO 12100:2010</strong> (Safety of machinery – General principles for design – Risk assessment and risk reduction): Principles for achieving safety in machinery design.</span>
+                            <button class="ml-2 px-3 py-1 bg-indigo-600 text-white rounded-full text-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 transition-colors duration-200" data-standard="ISO 12100:2010" data-target="ind-iso12100-details">✨ Learn More</button>
+                            <div id="ind-iso12100-details" class="hidden w-full mt-2 p-3 rounded-md text-sm bg-gray-700">
+                                <div class="loading-indicator hidden"><div class="loading-spinner"></div></div>
+                                <div class="standard-summary"></div>
+                            </div>
+                        </li>
+                        <li id="ind-iso13849">
+                            <span class="flex-grow"><strong>ISO 13849 Series</strong> (Safety of machinery – Safety-related parts of control systems): Requirements for safety-related parts of control systems.</span>
+                            <button class="ml-2 px-3 py-1 bg-indigo-600 text-white rounded-full text-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 transition-colors duration-200" data-standard="ISO 13849 Series" data-target="ind-iso13849-details">✨ Learn More</button>
+                            <div id="ind-iso13849-details" class="hidden w-full mt-2 p-3 rounded-md text-sm bg-gray-700">
+                                <div class="loading-indicator hidden"><div class="loading-spinner"></div></div>
+                                <div class="standard-summary"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6">
+                    <button class="generate-checklist-btn px-4 py-2 bg-indigo-700 text-white font-semibold rounded-full shadow-md hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-opacity-50 transition-colors duration-200" data-industry="Industrial Machines" data-checklist-target="ind-checklist-output">✨ Generate Safety Checklist</button>
+                    <div id="ind-checklist-output" class="hidden w-full mt-3 p-3 rounded-md text-sm bg-gray-700">
+                        <div class="loading-indicator hidden"><div class="loading-spinner"></div></div>
+                        <div class="checklist-content"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-10 pt-6 border-t border-gray-700">
+            <p>These standards and regulations are continuously updated to address new technologies and evolving safety challenges. Adherence to them is not only a legal requirement but also a fundamental commitment to product quality and user safety.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const backgroundElement = document.getElementById('dynamic-background');
+            const gifUrls = [
+                'https://miro.medium.com/v2/resize:fit:1280/1*B4NL8NsOivEV0UUx8CdYZg.gif',
+                'https://scitechdaily.com/images/AI-Technology-Creation-Concept.gif',
+                'https://miro.medium.com/1*TlbU0F-waQf7_zOfhUNldQ.gif',
+                'https://nexscient.ai/wp-content/uploads/2024/01/1665543413870.gif'
+            ];
+            let currentGifIndex = 0;
+
+            function updateBackground() {
+                currentGifIndex = (currentGifIndex + 1) % gifUrls.length;
+                backgroundElement.style.backgroundImage = `url('${gifUrls[currentGifIndex]}')`;
+            }
+
+            // Start the background loop
+            backgroundElement.style.backgroundImage = `url('${gifUrls[currentGifIndex]}')`;
+            setInterval(updateBackground, 10000); // Change background every 10 seconds
+
+            // --- New functionality for tab-based content display ---
+            const navLinks = document.querySelectorAll('.navbar-item');
+            const contentSections = document.querySelectorAll('main section');
+
+            // Hide all content sections except the first one initially
+            contentSections.forEach((section, index) => {
+                if (index > 0) {
+                    section.classList.add('hidden');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    // Get the target section's ID from the href
+                    const targetId = this.getAttribute('href');
+
+                    // Hide all sections
+                    contentSections.forEach(section => {
+                        section.classList.add('hidden');
+                    });
+
+                    // Show the selected section
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        targetSection.classList.remove('hidden');
+                    }
+
+                    // Remove active class from all links
+                    navLinks.forEach(item => item.classList.remove('active'));
+
+                    // Add active class to the clicked link
+                    this.classList.add('active');
+
+                    // Smooth scroll to the top of the new section
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // The rest of the interactive functionality remains the same
+            const learnMoreButtons = document.querySelectorAll('button[data-standard]');
+            const generateChecklistButtons = document.querySelectorAll('.generate-checklist-btn');
+            const compareAllStandardsBtn = document.getElementById('compareAllStandardsBtn');
+            const aiComparisonSection = document.getElementById('ai-comparison-section');
+            const aiComparisonContent = document.getElementById('ai-comparison-content');
+            const aiLoadingIndicator = aiComparisonContent.querySelector('.loading-indicator');
+            const aiSummaryDiv = aiComparisonContent.querySelector('.ai-summary');
+
+            // Function to handle "Learn More" button clicks
+            learnMoreButtons.forEach(button => {
+                button.addEventListener('click', async () => {
+                    const standardName = button.dataset.standard;
+                    const targetId = button.dataset.target;
+                    const detailsDiv = document.getElementById(targetId);
+                    const loadingIndicator = detailsDiv.querySelector('.loading-indicator');
+                    const summaryDiv = detailsDiv.querySelector('.standard-summary');
+
+                    if (detailsDiv.classList.contains('hidden')) {
+                        detailsDiv.classList.remove('hidden');
+                    } else {
+                        detailsDiv.classList.add('hidden');
+                        return;
+                    }
+
+                    summaryDiv.innerHTML = '';
+                    loadingIndicator.classList.remove('hidden');
+
+                    try {
+                        const prompt = `Summarize the safety standard or regulation "${standardName}" in about 100-150 words, focusing on its core purpose and significance in its respective industry.`;
+
+                        const payload = { contents: [{ parts: [{ text: prompt }] }] };
+                        const apiKey = ""; 
+                        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        const result = await response.json();
+                        const text = result.candidates[0].content.parts[0].text;
+                        summaryDiv.innerHTML = text;
+                    } catch (error) {
+                        summaryDiv.innerHTML = `Failed to load summary. Error: ${error.message}`;
+                        console.error('Error fetching summary:', error);
+                    } finally {
+                        loadingIndicator.classList.add('hidden');
+                    }
+                });
+            });
+
+            // Function to handle "Generate Safety Checklist" button clicks
+            generateChecklistButtons.forEach(button => {
+                button.addEventListener('click', async () => {
+                    const industry = button.dataset.industry;
+                    const targetId = button.dataset.checklistTarget;
+                    const checklistDiv = document.getElementById(targetId);
+                    const loadingIndicator = checklistDiv.querySelector('.loading-indicator');
+                    const checklistContentDiv = checklistDiv.querySelector('.checklist-content');
+
+                    if (checklistDiv.classList.contains('hidden')) {
+                        checklistDiv.classList.remove('hidden');
+                    } else {
+                        checklistDiv.classList.add('hidden');
+                        return;
+                    }
+
+                    checklistContentDiv.innerHTML = '';
+                    loadingIndicator.classList.remove('hidden');
+
+                    let prompt;
+                    switch (industry) {
+                        case 'Medical Devices':
+                            prompt = `Generate a concise, general safety checklist (5-7 bullet points) for developing a new medical device, based on common medical device safety standards like ISO 13485, ISO 14971, and IEC 60601.`;
+                            break;
+                        case 'Aerospace':
+                            prompt = `Generate a concise, general safety checklist (5-7 bullet points) for aerospace system development, based on common aerospace safety standards like AS9100, ARP4761, and DO-178C.`;
+                            break;
+                        case 'Automotive':
+                            prompt = `Generate a concise, general safety checklist (5-7 bullet points) for automotive functional safety, based on common automotive safety standards like ISO 26262 and IATF 16949.`;
+                            break;
+                        case 'Industrial Machines':
+                            prompt = `Generate a concise, general safety checklist (5-7 bullet points) for industrial machine design and operation, based on common industrial safety standards like ISO 12100 and ISO 13849.`;
+                            break;
+                        default:
+                            prompt = `Generate a concise, general safety checklist (5-7 bullet points) for ${industry} safety.`;
+                    }
+
+                    try {
+                        const payload = { contents: [{ parts: [{ text: prompt }] }] };
+                        const apiKey = ""; 
+                        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        const result = await response.json();
+                        const text = result.candidates[0].content.parts[0].text;
+                        checklistContentDiv.innerHTML = text;
+                    } catch (error) {
+                        checklistContentDiv.innerHTML = `Failed to load checklist. Error: ${error.message}`;
+                        console.error('Error fetching checklist:', error);
+                    } finally {
+                        loadingIndicator.classList.add('hidden');
+                    }
+                });
+            });
+
+            // Function to handle "Generate Comprehensive Comparison" button click
+            compareAllStandardsBtn.addEventListener('click', async () => {
+                // First, hide all other sections to make room for the comparison
+                contentSections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Also, remove the active class from all nav links
+                navLinks.forEach(item => item.classList.remove('active'));
+
+                // Now, show the AI comparison section
+                if (aiComparisonSection.classList.contains('hidden')) {
+                    aiComparisonSection.classList.remove('hidden');
+                }
+
+                aiSummaryDiv.innerHTML = '';
+                aiLoadingIndicator.classList.remove('hidden');
+
+                try {
+                    const prompt = `Generate a comprehensive narrative comparison of the safety standards and regulatory approaches for Medical Devices, Aerospace, Automotive, and Industrial Machinery. Discuss the similarities and differences in their primary safety focus, the types of standards they adhere to, and their general approach to ensuring safety throughout the product lifecycle. Provide a concise summary of about 300-400 words.`;
+
+                    const payload = { contents: [{ parts: [{ text: prompt }] }] };
+                    const apiKey = ""; 
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    const text = result.candidates[0].content.parts[0].text;
+                        aiSummaryDiv.innerHTML = text;
+                    } catch (error) {
+                        aiSummaryDiv.innerHTML = `Failed to load comparison. Error: ${error.message}`;
+                        console.error('Error fetching comprehensive comparison:', error);
+                    } finally {
+                        aiLoadingIndicator.classList.add('hidden');
+                    }
+                });
+            });
+    </script>
+</body>
+</html>
